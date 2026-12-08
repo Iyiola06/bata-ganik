@@ -2,6 +2,7 @@ import React from 'react'
 import { Metadata } from 'next'
 import ClientApp from './ClientApp'
 import { prisma } from '@/lib/prisma'
+import { CATALOGUE_PRODUCTS } from '@/src/data/catalogue'
 import { DEFAULT_OG_IMAGE, SEARCH_SITE_NAME, SITE_NAME, absoluteUrl } from '@/lib/site'
 
 interface PageProps {
@@ -130,7 +131,32 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
                 }
             }
         } catch {
-            // Fall through to generic metadata
+            // Fall through to bundled catalogue / generic metadata
+        }
+
+        const bundled = CATALOGUE_PRODUCTS.find((p) => p.slug === slug[1])
+        if (bundled) {
+            const productCanonicalPath = `/products/${bundled.slug}`
+            const image = bundled.images[0]?.url || DEFAULT_OG_IMAGE
+            return {
+                title: bundled.name,
+                description: bundled.description,
+                alternates: { canonical: productCanonicalPath },
+                robots: { index: true, follow: true },
+                openGraph: {
+                    type: 'website',
+                    title: bundled.name,
+                    description: bundled.description,
+                    url: absoluteUrl(productCanonicalPath),
+                    images: [{ url: absoluteUrl(image) }],
+                },
+                twitter: {
+                    card: 'summary_large_image',
+                    title: bundled.name,
+                    description: bundled.description,
+                    images: [absoluteUrl(image)],
+                },
+            }
         }
     }
 
@@ -289,6 +315,35 @@ export default async function Page({ params }: PageProps) {
                             ? 'https://schema.org/InStock'
                             : 'https://schema.org/OutOfStock',
                     },
+                }
+            }
+
+            if (!product) {
+                const bundled = CATALOGUE_PRODUCTS.find((p) => p.slug === identifier)
+                if (bundled) {
+                    staticContent = (
+                        <div className="sr-only">
+                            <h1>{bundled.name}</h1>
+                            <p>{bundled.description}</p>
+                            <p>Price: NGN {bundled.price}</p>
+                        </div>
+                    )
+                    productJsonLd = {
+                        '@context': 'https://schema.org',
+                        '@type': 'Product',
+                        name: bundled.name,
+                        description: bundled.description,
+                        sku: bundled.sku,
+                        image: bundled.images.map((img) => absoluteUrl(img.url)),
+                        brand: { '@type': 'Brand', name: SITE_NAME, alternateName: SEARCH_SITE_NAME },
+                        offers: {
+                            '@type': 'Offer',
+                            url: absoluteUrl(`/products/${bundled.slug}`),
+                            priceCurrency: 'NGN',
+                            price: bundled.price,
+                            availability: 'https://schema.org/InStock',
+                        },
+                    }
                 }
             }
         } else if (path === 'our-story') {

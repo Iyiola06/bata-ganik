@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api, type Collection } from '../../lib/api';
+import { type Collection } from '../../lib/api';
+import { loadCollections } from '../../lib/store';
 import NewsletterForm from '../../components/NewsletterForm';
 
 export default function Collections() {
@@ -8,8 +9,8 @@ export default function Collections() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.get<{ collections: Collection[] }>('/collections')
-      .then((res) => setCollections(res.collections))
+    loadCollections()
+      .then((res) => setCollections(res))
       .catch((err) => console.error('Error fetching collections:', err))
       .finally(() => setLoading(false));
   }, []);

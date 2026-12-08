@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { prisma } from '@/lib/prisma'
 import { getSiteUrl } from '@/lib/site'
+import { CATALOGUE_PRODUCTS } from '@/src/data/catalogue'
 
 export const dynamic = 'force-dynamic'
 
@@ -17,6 +18,7 @@ const staticPaths = [
     '/privacy-policy',
     '/terms-of-service',
     '/track-order',
+    '/wishlist',
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -40,6 +42,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ])
     } catch {
         // Keep sitemap available even if dynamic DB lookup fails.
+    }
+
+    if (products.length === 0) {
+        products = CATALOGUE_PRODUCTS.map((p) => ({ slug: p.slug, updatedAt: now }))
     }
 
     const staticEntries: MetadataRoute.Sitemap = staticPaths.map((path) => ({

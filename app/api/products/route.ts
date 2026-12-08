@@ -5,6 +5,7 @@ import { z } from 'zod'
 const querySchema = z.object({
     featured: z.string().optional(),
     collection: z.string().optional(),
+    category: z.string().optional(),
     sort: z.enum(['price_asc', 'price_desc', 'newest', 'name']).optional(),
     page: z.coerce.number().min(1).default(1),
     limit: z.coerce.number().min(1).max(100).default(12),
@@ -21,6 +22,10 @@ export async function GET(request: NextRequest) {
         if (query.featured === 'true') where.isFeatured = true
         if (query.collection) {
             where.collection = { slug: query.collection }
+        }
+
+        if (query.category) {
+            where.category = { slug: query.category }
         }
 
         const orderBy: any =
@@ -43,6 +48,7 @@ export async function GET(request: NextRequest) {
                 include: {
                     images: { orderBy: { order: 'asc' } },
                     collection: { select: { name: true, slug: true } },
+                    category: { select: { name: true, slug: true } },
                     variants: {
                         select: {
                             id: true,

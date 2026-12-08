@@ -17,6 +17,7 @@ import TermsOfService from './views/storefront/TermsOfService';
 import Catalog from './views/storefront/Catalog';
 import OurStory from './views/storefront/OurStory';
 import TrackOrder from './views/storefront/TrackOrder';
+import Wishlist from './views/storefront/Wishlist';
 import AdminLayout from './layouts/AdminLayout';
 import Dashboard from './views/admin/Dashboard';
 import Products from './views/admin/Products';
@@ -56,6 +57,7 @@ export default function App() {
         <Route path="/collections" element={<Collections />} />
         <Route path="/shop" element={<Catalog />} />
         <Route path="/shop/:category" element={<Catalog />} />
+        <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/products/:id" element={<ProductDetail />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/order-confirmation" element={<OrderConfirmation />} />

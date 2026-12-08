@@ -16,6 +16,7 @@ export async function GET(
             include: {
                 images: { orderBy: { order: 'asc' } },
                 collection: true,
+                category: { select: { name: true, slug: true } },
                 variants: { orderBy: { sizeEU: 'asc' } },
             },
         })
@@ -25,15 +26,25 @@ export async function GET(
         }
 
         // Related products from the same collection
-        const related = product.collectionId
+        const related = product.collectionId || product.categoryId
             ? await prisma.product.findMany({
                 where: {
-                    collectionId: product.collectionId,
                     isPublished: true,
                     id: { not: product.id },
+                    OR: [
+                        ...(product.collectionId ? [{ collectionId: product.collectionId }] : []),
+                        ...(product.categoryId ? [{ categoryId: product.categoryId }] : []),
+                    ],
                 },
                 take: 4,
-                include: { images: { where: { isMain: true }, take: 1 } },
+                include: {
+                    images: { orderBy: { order: 'asc' }, take: 2 },
+                    collection: { select: { name: true, slug: true } },
+                    category: { select: { name: true, slug: true } },
+                    variants: {
+                        select: { id: true, sizeEU: true, color: true, colorHex: true, stockQty: true, priceModifier: true },
+                    },
+                },
             })
             : []
 

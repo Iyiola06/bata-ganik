@@ -122,6 +122,10 @@ export interface Product {
     compareAtPrice: number | null
     collectionId: string | null
     collection: { name: string; slug: string } | null
+    category?: { name: string; slug: string } | null
+    createdAt?: string
+    /** True when the product comes from the bundled launch catalogue (no database row yet). */
+    isStatic?: boolean
     tags: string[]
     isPublished: boolean
     isFeatured: boolean
