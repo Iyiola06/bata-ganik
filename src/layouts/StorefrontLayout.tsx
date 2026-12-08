@@ -29,7 +29,7 @@ function AnnouncementBar() {
     return () => clearInterval(id);
   }, []);
   return (
-    <div className="h-8 bg-primary text-brand-navy text-[11px] font-bold tracking-[0.18em] uppercase flex items-center justify-center px-4 text-center">
+    <div className="h-8 bg-gold-sheen text-ink text-[11px] font-bold tracking-[0.18em] uppercase flex items-center justify-center px-4 text-center">
       <span key={i} className="animate-[fadeIn_0.6s_ease]">{ANNOUNCEMENTS[i]}</span>
     </div>
   );
@@ -185,7 +185,7 @@ function Shell() {
       {/* Announcement + header */}
       <div className="fixed top-0 left-0 w-full z-50">
         <AnnouncementBar />
-        <header className="bg-brand-navy/95 backdrop-blur-sm border-b border-white/10">
+        <header className="bg-gradient-to-r from-ink/95 via-brand-navy/95 to-ink/95 backdrop-blur-md border-b border-primary/30 shadow-[0_1px_0_rgba(201,169,110,0.15)]">
           <div className="max-w-[1440px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
             {/* Left nav */}
             <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
@@ -354,7 +354,7 @@ function Shell() {
                   <span className="text-lg font-serif font-medium text-slate-900">{formatNGN(subtotal)}</span>
                 </div>
                 <p className="text-xs text-slate-400 mb-5">Shipping & taxes calculated at checkout</p>
-                <Link to="/checkout" onClick={() => setIsCartOpen(false)} className="w-full bg-primary hover:bg-primary-dark text-brand-navy font-bold py-4 px-6 rounded-sm transition-all tracking-wide uppercase text-sm flex items-center justify-center gap-2">
+                <Link to="/checkout" onClick={() => setIsCartOpen(false)} className="w-full btn-gold py-4 px-6 rounded-sm tracking-wide uppercase text-sm flex items-center justify-center gap-2">
                   Checkout <span>•</span> {formatNGN(subtotal)}
                 </Link>
                 <button onClick={() => setIsCartOpen(false)} className="w-full mt-3 text-sm text-slate-500 hover:text-slate-900 underline underline-offset-4">Continue shopping</button>
@@ -371,7 +371,7 @@ function Shell() {
       <FloatingButtons />
 
       {/* Footer */}
-      <footer className="bg-brand-navy-light text-white pt-20 pb-10 border-t border-white/5 mt-auto">
+      <footer className="bg-gradient-to-b from-brand-navy to-ink text-white pt-20 pb-10 border-t-2 border-primary/50 mt-auto">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 mb-16">
             <div className="col-span-2 lg:col-span-4 flex flex-col gap-6">

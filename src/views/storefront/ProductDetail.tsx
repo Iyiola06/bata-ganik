@@ -293,7 +293,7 @@ export default function ProductDetail() {
                   <span className="material-symbols-outlined text-base">chat</span> Order on WhatsApp
                 </a>
               ) : (
-                <Link to="/contact" className="w-full bg-primary hover:bg-primary-dark text-brand-navy font-bold uppercase tracking-wider text-sm py-4 rounded flex items-center justify-center gap-2 transition-colors">
+                <Link to="/contact" className="w-full btn-gold uppercase tracking-wider text-sm py-4 rounded flex items-center justify-center gap-2">
                   <span className="material-symbols-outlined text-base">mail</span> Enquire to order
                 </Link>
               )}

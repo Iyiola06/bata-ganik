@@ -28,7 +28,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
   return (
     <div className="group relative">
       <Link to={`/products/${product.slug}`} className="block">
-        <div className="aspect-[3/4] bg-stone-100 overflow-hidden rounded relative">
+        <div className="aspect-[3/4] bg-stone-100 overflow-hidden rounded-lg relative ring-1 ring-stone-200 group-hover:ring-primary/60 shadow-sm group-hover:shadow-xl transition-all duration-500">
           {main && (
             <img
               src={main.url}
@@ -85,7 +85,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
         <h3 className="font-serif text-base text-slate-900 leading-snug mb-1 group-hover:text-primary-dark transition-colors">{product.name}</h3>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-sm text-slate-900">{formatNGN(product.price)}</span>
+            <span className="font-bold text-sm text-brand-navy">{formatNGN(product.price)}</span>
             {sale && <span className="text-xs text-slate-400 line-through">{formatNGN(product.compareAtPrice!)}</span>}
           </div>
           {colors.length > 0 && (

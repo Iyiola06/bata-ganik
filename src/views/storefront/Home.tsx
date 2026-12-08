@@ -35,18 +35,19 @@ function Hero({ slides, count }: { slides: Product[]; count: number }) {
 
   return (
     <section
-      className="relative bg-brand-navy text-white overflow-hidden pt-28 md:pt-32"
+      className="relative bg-gradient-to-br from-ink via-brand-navy to-brand-navy-light text-white overflow-hidden pt-28 md:pt-32 grain"
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
     >
-      <div className="absolute inset-0 opacity-40 bg-[radial-gradient(ellipse_at_80%_20%,rgba(201,169,110,0.35),transparent_55%)]" />
+      <div className="hero-glow absolute inset-0 bg-[radial-gradient(ellipse_at_80%_25%,rgba(232,207,143,0.35),transparent_55%)]" />
+      <div className="absolute -left-40 bottom-0 w-[500px] h-[500px] rounded-full bg-primary/10 blur-3xl" />
       <div className="relative max-w-[1440px] mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-10 items-center pb-16 md:pb-24 min-h-[640px]">
         <div className="order-2 lg:order-1">
           <span className="inline-flex items-center gap-2 text-primary text-xs font-bold tracking-[0.25em] uppercase mb-6">
             <span className="w-8 h-px bg-primary" /> Ganik Leathers · Bata Ganik
           </span>
-          <h1 className="font-serif text-5xl md:text-7xl leading-[1.05] mb-6">
-            Step into <span className="italic text-primary">heritage.</span>
+          <h1 className="font-serif text-5xl md:text-7xl leading-[1.05] mb-6 rise">
+            Step into <span className="italic gold-text">heritage.</span>
             <br />
             Walk in <span className="italic">colour.</span>
           </h1>
@@ -55,7 +56,7 @@ function Hero({ slides, count }: { slides: Product[]; count: number }) {
             artisans and built to be worn for years.
           </p>
           <div className="flex flex-wrap gap-4 mb-12">
-            <Link to="/shop?sort=newest" className="bg-primary hover:bg-primary-dark text-brand-navy font-bold uppercase tracking-widest text-sm px-8 py-4 rounded-sm transition-colors">
+            <Link to="/shop?sort=newest" className="btn-gold uppercase tracking-widest text-sm px-8 py-4 rounded-sm">
               Shop new arrivals
             </Link>
             <Link to="/shop/loafers" className="border border-white/30 hover:border-primary hover:text-primary uppercase tracking-widest text-sm font-medium px-8 py-4 rounded-sm transition-colors">
@@ -70,7 +71,8 @@ function Hero({ slides, count }: { slides: Product[]; count: number }) {
         </div>
 
         <div className="order-1 lg:order-2 relative mx-auto w-full max-w-[460px]">
-          <div className="relative aspect-[4/5] rounded-t-[999px] rounded-b-2xl overflow-hidden bg-brand-navy-light ring-1 ring-primary/30 shadow-2xl">
+          <div className="absolute -inset-3 rounded-t-[999px] rounded-b-3xl border border-primary/40" />
+          <div className="relative aspect-[4/5] rounded-t-[999px] rounded-b-2xl overflow-hidden bg-brand-navy-light ring-1 ring-primary/50 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
             {slides.map((s, i) => (
               <img
                 key={s.id}
@@ -114,7 +116,7 @@ function SectionHeading({ eyebrow, title, action }: { eyebrow: string; title: st
   return (
     <div className="flex flex-wrap justify-between items-end gap-4 mb-10">
       <div>
-        <span className="text-xs font-bold tracking-[0.25em] uppercase text-primary-dark mb-2 block">{eyebrow}</span>
+        <span className="orn text-xs font-bold tracking-[0.25em] uppercase text-primary-dark mb-3">{eyebrow}</span>
         <h2 className="font-serif text-3xl md:text-5xl text-slate-900">{title}</h2>
       </div>
       {action}
@@ -161,8 +163,24 @@ export default function Home() {
     <>
       <Hero slides={heroSlides} count={products.length} />
 
+      {/* Materials marquee */}
+      <div className="bg-ink text-primary border-y border-primary/20 overflow-hidden py-3.5" aria-hidden>
+        <div className="marquee font-serif italic text-lg tracking-wide">
+          {Array.from({ length: 2 }).map((_, k) => (
+            <div key={k} className="flex shrink-0 items-center">
+              {['Genuine suede', 'Exotic croc', 'Python', 'Lizard', 'Royal velvet', 'Handmade in Nigeria', 'Gold-tone hardware'].map((t) => (
+                <span key={t} className="flex items-center">
+                  <span className="px-8 whitespace-nowrap">{t}</span>
+                  <span className="text-primary/50 text-xs">◆</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Trust bar */}
-      <section className="bg-white border-b border-stone-200">
+      <section className="bg-cream border-b border-primary/20">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
           {TRUST.map((t) => (
             <div key={t.title} className="flex items-center gap-3">
@@ -183,7 +201,7 @@ export default function Home() {
             <SectionHeading eyebrow="Shop by category" title="Find your pair" />
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
               {categories.map((c) => (
-                <Link key={c.slug} to={`/shop/${c.slug}`} className="group relative aspect-[3/4] overflow-hidden rounded bg-stone-200">
+                <Link key={c.slug} to={`/shop/${c.slug}`} className="group relative aspect-[3/4] overflow-hidden rounded-lg bg-stone-200 ring-1 ring-transparent hover:ring-primary shadow-sm hover:shadow-2xl transition-all duration-500">
                   {c.imageUrl && (
                     <img src={c.imageUrl} alt={c.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   )}
@@ -202,7 +220,7 @@ export default function Home() {
       )}
 
       {/* New arrivals slider */}
-      <section className="py-20 px-6 lg:px-12 bg-white">
+      <section className="py-20 px-6 lg:px-12 bg-white/60">
         <div className="max-w-[1440px] mx-auto">
           <SectionHeading
             eyebrow="Just landed"
@@ -237,7 +255,7 @@ export default function Home() {
 
       {/* Colour story */}
       {monk.length >= 3 && (
-        <section className="bg-brand-navy text-white">
+        <section className="bg-gradient-to-br from-ink to-brand-navy text-white">
           <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2">
             <div className="relative min-h-[420px] lg:min-h-[620px]">
               <img src="/products/cover-2.jpg" alt="The Ganik monk loafer in six suede colours" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
@@ -245,7 +263,7 @@ export default function Home() {
             <div className="px-6 lg:px-16 py-16 lg:py-24 flex flex-col justify-center">
               <span className="text-xs font-bold tracking-[0.25em] uppercase text-primary mb-4">The signature loafer</span>
               <h2 className="font-serif text-4xl md:text-6xl leading-tight mb-6">
-                One loafer.<br /><span className="italic text-primary">{monk.length} colours.</span>
+                One loafer.<br /><span className="italic gold-text">{monk.length} colours.</span>
               </h2>
               <p className="text-white/70 text-lg leading-relaxed mb-8 max-w-lg">
                 Our cross-strap monk loafer in soft suede — Forest Green, Crimson Red, Midnight Black, Mahogany, Cognac Tan
@@ -263,7 +281,7 @@ export default function Home() {
                   </Link>
                 ))}
               </div>
-              <Link to="/shop?search=monk" className="self-start bg-primary hover:bg-primary-dark text-brand-navy font-bold uppercase tracking-widest text-sm px-8 py-4 rounded-sm transition-colors">
+              <Link to="/shop?search=monk" className="btn-gold self-start uppercase tracking-widest text-sm px-8 py-4 rounded-sm">
                 Shop the monk loafer
               </Link>
             </div>
@@ -299,7 +317,7 @@ export default function Home() {
 
       {/* Collections */}
       {collections.length > 0 && (
-        <section className="py-20 px-6 lg:px-12 bg-white">
+        <section className="py-20 px-6 lg:px-12 bg-white/60">
           <div className="max-w-[1440px] mx-auto">
             <SectionHeading
               eyebrow="Our world"
@@ -323,13 +341,13 @@ export default function Home() {
       )}
 
       {/* Heritage */}
-      <section className="py-24 px-6 lg:px-12 bg-brand-navy text-white">
+      <section className="relative py-24 px-6 lg:px-12 bg-gradient-to-br from-brand-navy via-brand-navy to-ink text-white grain">
         <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center gap-12">
           <div className="flex-1">
             <span className="text-xs font-bold tracking-[0.25em] uppercase text-primary mb-4 block">Our heritage</span>
             <h2 className="font-serif text-4xl md:text-5xl mb-6 leading-tight">
               Craftsmanship begins <br />
-              <span className="italic text-primary">where visibility ends.</span>
+              <span className="italic gold-text">where visibility ends.</span>
             </h2>
             <p className="text-white/70 text-lg leading-relaxed mb-8 max-w-xl">
               Ganik Leathers is the house behind Bata Ganik — a footwear brand built on integrity, structure and quality
@@ -357,7 +375,7 @@ export default function Home() {
 
       {/* Gallery */}
       {gallery.length >= 4 && (
-        <section className="py-20 px-6 lg:px-12 bg-white">
+        <section className="py-20 px-6 lg:px-12 bg-white/60">
           <div className="max-w-[1440px] mx-auto">
             <SectionHeading eyebrow="In detail" title="Details you can feel" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
