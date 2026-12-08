@@ -134,6 +134,20 @@ export function categoriesFor(products: Product[]): CategoryInfo[] {
   return [...known, ...extra]
 }
 
+// ── Hidden items ─────────────────────────────────────────────────
+// Kept off the storefront no matter what the database says (test data, withdrawn styles).
+const HIDDEN_CATEGORIES = ['test']
+const HIDDEN_PRODUCT_SLUGS = ['the-oba-loafer']
+
+export function isHiddenProduct(p: Product): boolean {
+  const cat = (p.category?.slug ?? p.category?.name ?? '').toLowerCase()
+  return (
+    HIDDEN_CATEGORIES.includes(cat) ||
+    HIDDEN_PRODUCT_SLUGS.includes(p.slug) ||
+    /\boba\b.*\bloafer\b/i.test(p.name)
+  )
+}
+
 // ── Cached loaders ───────────────────────────────────────────────
 
 let productsPromise: Promise<Product[]> | null = null
@@ -143,7 +157,10 @@ export function loadProducts(force = false): Promise<Product[]> {
   if (productsPromise && !force) return productsPromise
   productsPromise = api
     .get<{ products: Product[] }>('/products?limit=100&sort=newest')
-    .then((res) => (res.products.length > 0 ? res.products : STATIC_PRODUCTS))
+    .then((res) => {
+      const visible = res.products.filter((p) => !isHiddenProduct(p))
+      return visible.length > 0 ? visible : STATIC_PRODUCTS
+    })
     .catch(() => STATIC_PRODUCTS)
   return productsPromise
 }
@@ -163,7 +180,8 @@ export async function loadProduct(
 ): Promise<{ product: Product; related: Product[] } | null> {
   try {
     const res = await api.get<{ product: Product; related: Product[] }>(`/products/${slug}`)
-    return res
+    if (isHiddenProduct(res.product)) return null
+    return { ...res, related: res.related.filter((p) => !isHiddenProduct(p)) }
   } catch {
     const product = STATIC_PRODUCTS.find((p) => p.slug === slug || p.id === slug)
     if (!product) return null
