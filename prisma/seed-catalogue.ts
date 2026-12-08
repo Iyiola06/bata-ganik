@@ -8,6 +8,9 @@
  *   npm run db:seed:catalogue -- --refresh       # also overwrite name/description/images/prices of existing slugs
  *   npm run db:seed:catalogue -- --unpublish-demo  # hide the old demo products (SKUs starting "BG-")
  *
+ *   --hide-product=<slug>     unpublish one product (repeatable)
+ *   --hide-category=<slug|name>  deactivate a category and unpublish the products in it (repeatable)
+ *
  * Unlike prisma/seed.ts this NEVER deletes orders, customers or existing products.
  * Prices and stock come from the placeholders in src/data/catalogue.ts — review first.
  */
@@ -21,6 +24,9 @@ import {
 const prisma = new PrismaClient()
 const refresh = process.argv.includes('--refresh')
 const unpublishDemo = process.argv.includes('--unpublish-demo')
+
+const argValues = (flag: string) =>
+    process.argv.filter((a) => a.startsWith(`--${flag}=`)).map((a) => a.slice(flag.length + 3))
 
 async function main() {
     console.log(`🌱 Importing Ganik Leathers catalogue (${CATALOGUE_PRODUCTS.length} products)${refresh ? ' [refresh]' : ''}\n`)
@@ -98,6 +104,24 @@ async function main() {
     }
 
     console.log(`✅ Products: ${created} created, ${updated} updated, ${skipped} already present`)
+
+    for (const slug of argValues('hide-product')) {
+        const res = await prisma.product.updateMany({ where: { slug }, data: { isPublished: false, isFeatured: false } })
+        console.log(`🙈 Product "${slug}": ${res.count} unpublished`)
+    }
+
+    for (const key of argValues('hide-category')) {
+        const cats = await prisma.category.findMany({
+            where: { OR: [{ slug: { equals: key, mode: 'insensitive' } }, { name: { equals: key, mode: 'insensitive' } }] },
+            select: { id: true, name: true },
+        })
+        for (const c of cats) {
+            await prisma.category.update({ where: { id: c.id }, data: { isActive: false } })
+            const res = await prisma.product.updateMany({ where: { categoryId: c.id }, data: { isPublished: false, isFeatured: false } })
+            console.log(`🙈 Category "${c.name}" hidden, ${res.count} products unpublished`)
+        }
+        if (cats.length === 0) console.log(`ℹ️ No category matching "${key}"`)
+    }
 
     if (unpublishDemo) {
         const res = await prisma.product.updateMany({
