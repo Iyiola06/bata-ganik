@@ -24,6 +24,7 @@ module.exports = {
                 },
             },
             fontFamily: {
+                heading: ['Outfit', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
                 serif: ['"Playfair Display"', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
                 sans: [
                     'Inter',

@@ -185,8 +185,8 @@ function Shell() {
       {/* Announcement + header */}
       <div className="fixed top-0 left-0 w-full z-50">
         <AnnouncementBar />
-        <header className="bg-gradient-to-r from-ink/95 via-brand-navy/95 to-ink/95 backdrop-blur-md border-b border-primary/30 shadow-[0_1px_0_rgba(201,169,110,0.15)]">
-          <div className="max-w-[1440px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+        <header className="h-20 px-3 sm:px-6">
+          <div className="max-w-[1280px] mx-auto px-5 lg:px-8 h-14 mt-3 rounded-full bg-ink/70 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.65)] flex items-center justify-between">
             {/* Left nav */}
             <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
               <NavLink to="/" end className={activeLink}>Home</NavLink>
@@ -215,7 +215,7 @@ function Shell() {
 
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 group absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0" aria-label="Bata Ganik by Ganik Leathers — home">
-              <img src="/ganik-leathers-logo.jpg" alt="" className="h-11 w-11 rounded-full object-cover ring-1 ring-primary/50 group-hover:ring-primary transition" />
+              <img src="/ganik-leathers-logo.jpg" alt="" className="h-9 w-9 rounded-full object-cover ring-1 ring-primary/50 group-hover:ring-primary transition" />
               <span className="font-serif text-xl md:text-2xl font-bold text-white tracking-widest uppercase hidden sm:inline">Bata Ganik</span>
             </Link>
 

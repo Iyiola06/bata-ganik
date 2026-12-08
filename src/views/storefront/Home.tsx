@@ -27,7 +27,7 @@ function Hero({ slides, count }: { slides: Product[]; count: number }) {
     if (slides.length < 2) return;
     const id = setInterval(() => {
       if (!paused.current) setActive((a) => (a + 1) % slides.length);
-    }, 5000);
+    }, 5500);
     return () => clearInterval(id);
   }, [slides.length]);
 
@@ -35,74 +35,71 @@ function Hero({ slides, count }: { slides: Product[]; count: number }) {
 
   return (
     <section
-      className="relative bg-gradient-to-br from-ink via-brand-navy to-brand-navy-light text-white overflow-hidden pt-28 md:pt-32 grain"
+      className="relative bg-ink text-white overflow-hidden min-h-[100svh] flex flex-col grain"
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
     >
-      <div className="hero-glow absolute inset-0 bg-[radial-gradient(ellipse_at_80%_25%,rgba(232,207,143,0.35),transparent_55%)]" />
-      <div className="absolute -left-40 bottom-0 w-[500px] h-[500px] rounded-full bg-primary/10 blur-3xl" />
-      <div className="relative max-w-[1440px] mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-10 items-center pb-16 md:pb-24 min-h-[640px]">
-        <div className="order-2 lg:order-1">
-          <span className="inline-flex items-center gap-2 text-primary text-xs font-bold tracking-[0.25em] uppercase mb-6">
-            <span className="w-8 h-px bg-primary" /> Ganik Leathers · Bata Ganik
-          </span>
-          <h1 className="font-serif text-5xl md:text-7xl leading-[1.05] mb-6 rise">
-            Step into <span className="italic gold-text">heritage.</span>
-            <br />
-            Walk in <span className="italic">colour.</span>
-          </h1>
-          <p className="text-white/70 text-lg max-w-xl leading-relaxed mb-10">
-            Handmade loafers, mules, slides and sandals in suede, croc, python and velvet — finished by Nigerian
-            artisans and built to be worn for years.
-          </p>
-          <div className="flex flex-wrap gap-4 mb-12">
-            <Link to="/shop?sort=newest" className="btn-gold uppercase tracking-widest text-sm px-8 py-4 rounded-sm">
-              Shop new arrivals
-            </Link>
-            <Link to="/shop/loafers" className="border border-white/30 hover:border-primary hover:text-primary uppercase tracking-widest text-sm font-medium px-8 py-4 rounded-sm transition-colors">
-              Explore loafers
-            </Link>
-          </div>
-          <dl className="flex gap-10 text-sm">
-            <div><dt className="text-white/50 uppercase tracking-widest text-[10px]">Styles</dt><dd className="font-serif text-3xl">{count || '—'}</dd></div>
-            <div><dt className="text-white/50 uppercase tracking-widest text-[10px]">Made in</dt><dd className="font-serif text-3xl">Nigeria</dd></div>
-            <div><dt className="text-white/50 uppercase tracking-widest text-[10px]">Sizes</dt><dd className="font-serif text-3xl">EU 36–46</dd></div>
-          </dl>
-        </div>
+      {/* full-bleed photography, faded into navy on the text side */}
+      <div className="absolute inset-0 lg:left-[40%] [mask-image:linear-gradient(to_right,transparent,black_30%)]">
+        {slides.map((s, i) => (
+          <img
+            key={s.id}
+            src={s.images[0]?.url}
+            alt={s.name}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            className={`absolute inset-0 w-full h-full object-cover object-center brightness-[.88] contrast-[1.1] saturate-[1.15] transition-opacity duration-[1400ms] ${i === active ? 'opacity-100' : 'opacity-0'}`}
+          />
+        ))}
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-ink/60" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent lg:via-ink/40" />
+      <div className="hero-glow absolute -right-32 top-10 w-[560px] h-[560px] rounded-full bg-primary/20 blur-[120px]" />
 
-        <div className="order-1 lg:order-2 relative mx-auto w-full max-w-[460px]">
-          <div className="absolute -inset-3 rounded-t-[999px] rounded-b-3xl border border-primary/40" />
-          <div className="relative aspect-[4/5] rounded-t-[999px] rounded-b-2xl overflow-hidden bg-brand-navy-light ring-1 ring-primary/50 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
-            {slides.map((s, i) => (
-              <img
-                key={s.id}
-                src={s.images[0]?.url}
-                alt={s.name}
-                loading={i === 0 ? 'eager' : 'lazy'}
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${i === active ? 'opacity-100' : 'opacity-0'}`}
-              />
-            ))}
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/70 via-transparent to-transparent" />
-          </div>
+      <div className="relative flex-1 max-w-[1280px] w-full mx-auto px-6 lg:px-8 pt-36 md:pt-44 pb-10 flex flex-col justify-center">
+        <span className="rise self-start inline-flex items-center gap-2 text-[11px] tracking-[0.22em] uppercase text-white/80 border border-white/25 rounded-full px-4 py-1.5 mb-8 backdrop-blur">
+          <span className="w-1.5 h-1.5 rounded-full bg-primary" /> Handmade in Nigeria
+        </span>
+        <h1 className="rise font-heading font-semibold tracking-tight text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.98] mb-6 max-w-3xl" style={{ animationDelay: '.1s' }}>
+          Made to last.<br />
+          <span className="gold-text">Worn to be seen.</span>
+        </h1>
+        <p className="rise text-white/70 text-base md:text-lg max-w-md leading-relaxed mb-9" style={{ animationDelay: '.2s' }}>
+          Loafers, mules and slides in suede, croc, python and velvet — cut and finished by Nigerian artisans.
+        </p>
+        <div className="rise flex flex-wrap gap-3" style={{ animationDelay: '.3s' }}>
+          <Link to="/shop?sort=newest" className="btn-gold uppercase tracking-widest text-xs sm:text-sm px-8 py-4 rounded-full">
+            Shop new arrivals
+          </Link>
+          <Link to="/shop/loafers" className="border border-white/40 hover:border-primary hover:text-primary backdrop-blur uppercase tracking-widest text-xs sm:text-sm font-medium px-8 py-4 rounded-full transition-colors">
+            Explore loafers
+          </Link>
+        </div>
+      </div>
+
+      {/* bottom strip: stats + featured pair */}
+      <div className="relative border-t border-white/10 bg-ink/40 backdrop-blur-md">
+        <div className="max-w-[1280px] mx-auto px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-4 text-xs text-white/70">
+          <ul className="flex flex-wrap gap-x-8 gap-y-2">
+            <li><b className="text-white font-heading text-base">{count || '—'}</b> styles</li>
+            <li>Sizes <b className="text-white font-heading text-base">EU 36–46</b></li>
+            <li>Free delivery over <b className="text-white font-heading text-base">{formatNGN(FREE_SHIPPING_THRESHOLD)}</b></li>
+            <li className="hidden sm:block"><b className="text-white font-heading text-base">30-day</b> returns</li>
+          </ul>
           {current && (
-            <Link
-              to={`/products/${current.slug}`}
-              className="absolute -bottom-5 left-1/2 -translate-x-1/2 w-[88%] bg-white text-slate-900 rounded-lg shadow-xl px-5 py-4 flex items-center justify-between hover:shadow-2xl transition-shadow"
-            >
-              <span>
-                <span className="block text-[10px] uppercase tracking-widest text-slate-400">Featured</span>
-                <span className="block font-serif text-base leading-tight">{current.name}</span>
-              </span>
-              <span className="font-bold text-sm text-primary-dark">{formatNGN(current.price)}</span>
+            <Link to={`/products/${current.slug}`} className="group hidden md:flex items-center gap-3 hover:text-primary transition-colors">
+              <span className="uppercase tracking-widest text-[10px] text-white/50">Featured</span>
+              <span className="font-heading text-sm text-white group-hover:text-primary">{current.name}</span>
+              <span className="text-primary font-semibold">{formatNGN(current.price)}</span>
+              <span className="material-symbols-outlined text-base">arrow_outward</span>
             </Link>
           )}
-          <div className="absolute -right-3 top-10 hidden md:flex flex-col gap-2">
+          <div className="flex gap-1.5">
             {slides.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setActive(i)}
                 aria-label={`Show slide ${i + 1}`}
-                className={`w-2 rounded-full transition-all ${i === active ? 'h-8 bg-primary' : 'h-2 bg-white/30 hover:bg-white/60'}`}
+                className={`h-1.5 rounded-full transition-all ${i === active ? 'w-8 bg-primary' : 'w-3 bg-white/30 hover:bg-white/60'}`}
               />
             ))}
           </div>
@@ -117,7 +114,7 @@ function SectionHeading({ eyebrow, title, action }: { eyebrow: string; title: st
     <div className="flex flex-wrap justify-between items-end gap-4 mb-10">
       <div>
         <span className="orn text-xs font-bold tracking-[0.25em] uppercase text-primary-dark mb-3">{eyebrow}</span>
-        <h2 className="font-serif text-3xl md:text-5xl text-slate-900">{title}</h2>
+        <h2 className="font-heading font-semibold tracking-tight text-3xl md:text-5xl text-slate-900">{title}</h2>
       </div>
       {action}
     </div>
@@ -262,8 +259,8 @@ export default function Home() {
             </div>
             <div className="px-6 lg:px-16 py-16 lg:py-24 flex flex-col justify-center">
               <span className="text-xs font-bold tracking-[0.25em] uppercase text-primary mb-4">The signature loafer</span>
-              <h2 className="font-serif text-4xl md:text-6xl leading-tight mb-6">
-                One loafer.<br /><span className="italic gold-text">{monk.length} colours.</span>
+              <h2 className="font-heading font-semibold tracking-tight text-4xl md:text-6xl leading-[1.05] mb-6">
+                One loafer.<br /><span className="gold-text">{monk.length} colours.</span>
               </h2>
               <p className="text-white/70 text-lg leading-relaxed mb-8 max-w-lg">
                 Our cross-strap monk loafer in soft suede — Forest Green, Crimson Red, Midnight Black, Mahogany, Cognac Tan
@@ -281,7 +278,7 @@ export default function Home() {
                   </Link>
                 ))}
               </div>
-              <Link to="/shop?search=monk" className="btn-gold self-start uppercase tracking-widest text-sm px-8 py-4 rounded-sm">
+              <Link to="/shop?search=monk" className="btn-gold self-start uppercase tracking-widest text-sm px-8 py-4 rounded-full">
                 Shop the monk loafer
               </Link>
             </div>
@@ -345,9 +342,9 @@ export default function Home() {
         <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center gap-12">
           <div className="flex-1">
             <span className="text-xs font-bold tracking-[0.25em] uppercase text-primary mb-4 block">Our heritage</span>
-            <h2 className="font-serif text-4xl md:text-5xl mb-6 leading-tight">
+            <h2 className="font-heading font-semibold tracking-tight text-4xl md:text-5xl mb-6 leading-[1.08]">
               Craftsmanship begins <br />
-              <span className="italic gold-text">where visibility ends.</span>
+              <span className="gold-text">where visibility ends.</span>
             </h2>
             <p className="text-white/70 text-lg leading-relaxed mb-8 max-w-xl">
               Ganik Leathers is the house behind Bata Ganik — a footwear brand built on integrity, structure and quality
@@ -396,7 +393,7 @@ export default function Home() {
       <section className="py-20 px-6 bg-background-light">
         <div className="max-w-2xl mx-auto text-center">
           <span className="material-symbols-outlined text-4xl text-primary mb-4">mail</span>
-          <h2 className="font-serif text-3xl md:text-4xl text-slate-900 mb-4">Join the inner circle</h2>
+          <h2 className="font-heading font-semibold tracking-tight text-3xl md:text-4xl text-slate-900 mb-4">Join the inner circle</h2>
           <p className="text-slate-600 mb-8">New drops, restocks and private sales — straight to your inbox.</p>
           <NewsletterForm />
         </div>
