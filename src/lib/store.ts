@@ -152,15 +152,26 @@ export function isHiddenProduct(p: Product): boolean {
 
 let productsPromise: Promise<Product[]> | null = null
 
+/**
+ * Bundled catalogue products first, then any database products not already
+ * covered by slug (hidden items removed). Remove the bundled part once the
+ * catalogue has been seeded into the database.
+ */
+function mergeWithCatalogue(db: Product[]): Product[] {
+  const slugs = new Set(STATIC_PRODUCTS.map((p) => p.slug))
+  const live = db.filter((p) => !isHiddenProduct(p))
+  const liveBySlug = new Map(live.map((p) => [p.slug, p]))
+  // a seeded (real, buyable) copy wins over the bundled one
+  const catalogue = STATIC_PRODUCTS.map((p) => liveBySlug.get(p.slug) ?? p)
+  return [...catalogue, ...live.filter((p) => !slugs.has(p.slug))]
+}
+
 /** Every published product (API first, bundled catalogue as fallback). */
 export function loadProducts(force = false): Promise<Product[]> {
   if (productsPromise && !force) return productsPromise
   productsPromise = api
     .get<{ products: Product[] }>('/products?limit=100&sort=newest')
-    .then((res) => {
-      const visible = res.products.filter((p) => !isHiddenProduct(p))
-      return visible.length > 0 ? visible : STATIC_PRODUCTS
-    })
+    .then((res) => mergeWithCatalogue(res.products))
     .catch(() => STATIC_PRODUCTS)
   return productsPromise
 }
