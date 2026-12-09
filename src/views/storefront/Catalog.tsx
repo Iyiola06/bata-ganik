@@ -211,18 +211,19 @@ export default function Catalog() {
   );
 
   return (
-    <div className="pt-28 pb-20 min-h-screen bg-background-light">
+    <div className="pb-20 min-h-screen bg-background-light">
       {/* Header */}
-      <div className="bg-white border-b border-stone-200">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-10">
-          <nav className="text-xs text-slate-400 uppercase tracking-wider mb-4">
-            <Link to="/" className="hover:text-primary-dark">Home</Link> <span className="mx-1">/</span>
-            <Link to="/shop" className="hover:text-primary-dark">Shop</Link>
-            {categoryName && <><span className="mx-1">/</span><span className="text-slate-700">{categoryName}</span></>}
+      <div className="relative overflow-hidden bg-gradient-to-br from-ink via-brand-navy to-ink grain">
+        <div className="hero-glow absolute -right-24 -top-10 w-[420px] h-[420px] rounded-full bg-primary/20 blur-[110px]" />
+        <div className="relative max-w-[1280px] mx-auto px-6 lg:px-8 pt-36 pb-12">
+          <nav className="text-xs text-white/50 uppercase tracking-widest mb-4">
+            <Link to="/" className="hover:text-primary">Home</Link> <span className="mx-1">/</span>
+            <Link to="/shop" className="hover:text-primary">Shop</Link>
+            {categoryName && <><span className="mx-1">/</span><span className="text-white">{categoryName}</span></>}
           </nav>
-          <h1 className="font-serif text-4xl md:text-5xl text-slate-900">{title}</h1>
+          <h1 className="font-heading font-semibold tracking-tight text-4xl md:text-6xl text-white">{title}</h1>
           {category && categories.find((c) => c.slug === category)?.description && (
-            <p className="text-slate-500 mt-2 max-w-2xl">{categories.find((c) => c.slug === category)?.description}</p>
+            <p className="text-white/60 mt-3 max-w-2xl">{categories.find((c) => c.slug === category)?.description}</p>
           )}
           <form
             className="mt-6 flex max-w-xl"
@@ -232,15 +233,15 @@ export default function Catalog() {
             }}
           >
             <div className="relative flex-1">
-              <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+              <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-white/50 text-xl">search</span>
               <input
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search loafers, slides, colours…"
-                className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-l bg-stone-50 focus:bg-white focus:outline-none focus:border-primary text-sm"
+                className="w-full pl-11 pr-4 py-3.5 border border-white/20 rounded-l-full bg-white/10 text-white placeholder-white/40 backdrop-blur focus:bg-white/15 focus:outline-none focus:border-primary text-sm"
               />
             </div>
-            <button className="bg-brand-navy text-white px-6 text-sm font-medium tracking-wider uppercase rounded-r hover:bg-brand-navy-light transition-colors">Search</button>
+            <button className="btn-gold px-7 text-sm tracking-wider uppercase rounded-r-full">Search</button>
           </form>
         </div>
       </div>
@@ -254,7 +255,7 @@ export default function Catalog() {
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setFiltersOpen(true)}
-                  className="lg:hidden inline-flex items-center gap-2 border border-slate-300 rounded px-4 py-2 text-sm font-medium"
+                  className="lg:hidden inline-flex items-center gap-2 border border-slate-300 rounded-full px-5 py-2 text-sm font-medium"
                 >
                   <span className="material-symbols-outlined text-base">tune</span> Filters
                   {chips.length > 0 && <span className="bg-primary text-brand-navy text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">{chips.length}</span>}

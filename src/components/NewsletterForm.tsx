@@ -47,13 +47,13 @@ export default function NewsletterForm({ variant = 'standalone' }: NewsletterFor
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Your email address"
-                    className="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-primary disabled:opacity-50"
+                    className="w-full bg-white/5 border border-white/10 rounded-full px-5 py-3 text-white placeholder-white/40 focus:outline-none focus:border-primary disabled:opacity-50"
                     disabled={isSubscribing}
                 />
                 <button
                     type="submit"
                     disabled={isSubscribing}
-                    className="bg-primary text-brand-navy font-bold py-3 px-4 rounded-md hover:bg-white transition-colors uppercase text-xs tracking-wider disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="btn-gold py-3 px-4 rounded-full uppercase text-xs tracking-wider disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                     {isSubscribing && <span className="animate-spin material-symbols-outlined text-sm">progress_activity</span>}
                     {isSubscribing ? 'Subscribing...' : 'Subscribe'}
@@ -76,13 +76,13 @@ export default function NewsletterForm({ variant = 'standalone' }: NewsletterFor
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Your email address"
-                    className="flex-1 bg-transparent border-b border-slate-300 dark:border-slate-700 px-4 py-3 focus:outline-none focus:border-primary transition-colors text-slate-900 dark:text-white placeholder-slate-400 disabled:opacity-50"
+                    className="flex-1 bg-white border border-stone-300 rounded-full px-6 py-3.5 focus:outline-none focus:border-primary transition-colors text-slate-900 placeholder-slate-400 disabled:opacity-50"
                     disabled={isSubscribing}
                 />
                 <button
                     type="submit"
                     disabled={isSubscribing}
-                    className="bg-primary hover:bg-primary/90 text-brand-navy font-bold py-3 px-8 uppercase text-xs tracking-widest transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="btn-gold py-3.5 px-8 rounded-full uppercase text-xs tracking-widest disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                     {isSubscribing && <span className="animate-spin material-symbols-outlined text-sm">progress_activity</span>}
                     {isSubscribing ? 'Joining...' : 'Subscribe'}

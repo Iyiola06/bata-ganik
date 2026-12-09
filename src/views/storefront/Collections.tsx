@@ -28,7 +28,7 @@ export default function Collections() {
       <section className="pt-32 pb-16 md:pt-48 md:pb-24 px-6 bg-background-light dark:bg-background-dark">
         <div className="max-w-4xl mx-auto text-center">
           <span className="text-primary font-bold tracking-[0.2em] uppercase text-xs mb-4 block">Editorial</span>
-          <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl text-slate-900 dark:text-white mb-6 leading-tight">
+          <h1 className="font-heading font-semibold tracking-tight text-4xl md:text-6xl lg:text-7xl text-slate-900 dark:text-white mb-6 leading-tight">
             Curated <span className="italic text-slate-500 dark:text-slate-400">Collections</span>
           </h1>
           <p className="text-slate-600 dark:text-slate-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
@@ -61,7 +61,7 @@ export default function Collections() {
                       {collection._count.products} Handcrafted Pieces
                     </span>
                   )}
-                  <h2 className="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-none">
+                  <h2 className="font-heading font-semibold tracking-tight text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-none">
                     {firstPart} <br />
                     <span className="text-primary italic">{lastWord}</span>
                   </h2>
@@ -90,7 +90,7 @@ export default function Collections() {
       <section className="py-24 bg-background-light dark:bg-background-dark">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <span className="material-symbols-outlined text-5xl text-primary mb-6">diamond</span>
-          <h2 className="font-serif text-3xl md:text-5xl text-slate-900 dark:text-white mb-6">Join the Inner Circle</h2>
+          <h2 className="font-heading font-semibold tracking-tight text-3xl md:text-5xl text-slate-900 dark:text-white mb-6">Join the Inner Circle</h2>
           <p className="text-slate-600 dark:text-slate-300 mb-10 font-light text-lg">
             Be the first to know when new collections drop. Receive exclusive invitations to private viewings and early access to limited editions.
           </p>

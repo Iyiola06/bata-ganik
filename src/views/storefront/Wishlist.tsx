@@ -20,7 +20,7 @@ export default function Wishlist() {
     <div className="pt-32 pb-24 min-h-screen bg-background-light">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <span className="text-xs font-bold tracking-[0.25em] uppercase text-primary-dark block mb-2">Saved for later</span>
-        <h1 className="font-serif text-4xl md:text-5xl text-slate-900 mb-10">Your wishlist</h1>
+        <h1 className="font-heading font-semibold tracking-tight text-4xl md:text-5xl text-slate-900 mb-10">Your wishlist</h1>
         {loading ? (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">{Array.from({ length: 4 }).map((_, i) => <ProductCardSkeleton key={i} />)}</div>
         ) : items.length === 0 ? (

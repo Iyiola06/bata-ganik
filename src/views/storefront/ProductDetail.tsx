@@ -196,8 +196,8 @@ export default function ProductDetail() {
               <img src={images[activeImg].url} alt={images[activeImg].altText ?? product.name} className="w-full h-full object-cover" />
             )}
             <div className="absolute top-4 left-4 flex flex-col gap-2 items-start">
-              {isNewProduct(product) && <span className="bg-primary text-brand-navy text-[10px] font-bold px-3 py-1 uppercase tracking-widest rounded-sm">New</span>}
-              {sale && <span className="bg-red-600 text-white text-[10px] font-bold px-3 py-1 uppercase tracking-widest rounded-sm">Sale</span>}
+              {isNewProduct(product) && <span className="bg-primary text-brand-navy text-[10px] font-bold px-3 py-1 uppercase tracking-widest rounded-full">New</span>}
+              {sale && <span className="bg-red-600 text-white text-[10px] font-bold px-3 py-1 uppercase tracking-widest rounded-full">Sale</span>}
             </div>
             <span className="absolute bottom-4 right-4 bg-white/90 rounded-full w-10 h-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
               <span className="material-symbols-outlined">zoom_in</span>
@@ -218,7 +218,7 @@ export default function ProductDetail() {
         {/* Info */}
         <div className="lg:col-span-5">
           <p className="text-xs text-stone-400 uppercase tracking-widest mb-2">{product.collection?.name ?? 'Ganik Leathers'}</p>
-          <h1 className="font-serif text-3xl md:text-4xl text-stone-900 mb-3 leading-tight">{product.name}</h1>
+          <h1 className="font-heading font-semibold tracking-tight text-3xl md:text-4xl text-stone-900 mb-3 leading-tight">{product.name}</h1>
           <div className="flex items-center gap-4 mb-6">
             <span className="text-2xl font-bold text-primary-dark">{formatNGN(price)}</span>
             {sale && <span className="text-base text-slate-400 line-through">{formatNGN(product.compareAtPrice!)}</span>}
@@ -265,7 +265,7 @@ export default function ProductDetail() {
                     key={size}
                     disabled={!available}
                     onClick={() => { setSelectedSize(size); setShowSizeError(false); }}
-                    className={`h-11 border rounded text-sm font-medium transition-all ${
+                    className={`h-11 border rounded-full text-sm font-medium transition-all ${
                       selectedSize === size
                         ? 'border-brand-navy bg-brand-navy text-white'
                         : available
@@ -289,11 +289,11 @@ export default function ProductDetail() {
                 Online checkout for this style is opening soon. Send us your colour and size and we&apos;ll confirm availability and take your order directly.
               </div>
               {enquiry ? (
-                <a href={enquiry} target="_blank" rel="noopener noreferrer" className="w-full bg-[#25D366] hover:bg-[#1fb857] text-white font-bold uppercase tracking-wider text-sm py-4 rounded flex items-center justify-center gap-2 transition-colors">
+                <a href={enquiry} target="_blank" rel="noopener noreferrer" className="w-full rounded-full bg-[#25D366] hover:bg-[#1fb857] text-white font-bold uppercase tracking-wider text-sm py-4 flex items-center justify-center gap-2 transition-colors">
                   <span className="material-symbols-outlined text-base">chat</span> Order on WhatsApp
                 </a>
               ) : (
-                <Link to="/contact" className="w-full btn-gold uppercase tracking-wider text-sm py-4 rounded flex items-center justify-center gap-2">
+                <Link to="/contact" className="w-full btn-gold uppercase tracking-wider text-sm py-4 rounded-full flex items-center justify-center gap-2">
                   <span className="material-symbols-outlined text-base">mail</span> Enquire to order
                 </Link>
               )}
@@ -308,7 +308,7 @@ export default function ProductDetail() {
               <button
                 onClick={handleAdd}
                 disabled={adding || (!!selectedVariant && !inStock)}
-                className={`flex-1 py-3 px-6 font-bold uppercase tracking-wider text-sm rounded transition-all flex items-center justify-center gap-2 ${
+                className={`flex-1 py-3.5 px-6 font-bold uppercase tracking-wider text-sm rounded-full transition-all flex items-center justify-center gap-2 ${
                   selectedVariant && !inStock ? 'bg-stone-200 text-stone-400 cursor-not-allowed' : 'bg-brand-navy text-white hover:bg-brand-navy-light'
                 }`}
               >
@@ -352,7 +352,7 @@ export default function ProductDetail() {
 
       {related.length > 0 && (
         <section className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-24">
-          <h2 className="font-serif text-3xl text-stone-900 mb-8">You may also like</h2>
+          <h2 className="font-heading font-semibold tracking-tight text-3xl text-stone-900 mb-8">You may also like</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-10">
             {related.map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
@@ -361,7 +361,7 @@ export default function ProductDetail() {
 
       {recent.length > 0 && (
         <section className="max-w-[1440px] mx-auto px-6 lg:px-12 mt-20">
-          <h2 className="font-serif text-3xl text-stone-900 mb-8">Recently viewed</h2>
+          <h2 className="font-heading font-semibold tracking-tight text-3xl text-stone-900 mb-8">Recently viewed</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-10">
             {recent.map((p) => <ProductCard key={p.id} product={p} />)}
           </div>

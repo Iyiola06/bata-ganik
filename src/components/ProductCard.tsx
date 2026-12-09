@@ -28,7 +28,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
   return (
     <div className="group relative">
       <Link to={`/products/${product.slug}`} className="block">
-        <div className="aspect-[3/4] bg-stone-100 overflow-hidden rounded-lg relative ring-1 ring-stone-200 group-hover:ring-primary/60 shadow-sm group-hover:shadow-xl transition-all duration-500">
+        <div className="aspect-[3/4] bg-stone-100 overflow-hidden rounded-2xl relative ring-1 ring-stone-200 group-hover:ring-primary/60 shadow-sm group-hover:shadow-xl transition-all duration-500">
           {main && (
             <img
               src={main.url}
@@ -48,17 +48,17 @@ export default function ProductCard({ product, priority = false }: { product: Pr
             />
           )}
           <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5 items-start">
-            {soldOut && <span className="bg-slate-900 text-white text-[10px] font-bold px-2 py-1 rounded-sm tracking-widest uppercase">Sold out</span>}
-            {!soldOut && sale && <span className="bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded-sm tracking-widest uppercase">-{discount}%</span>}
+            {soldOut && <span className="bg-slate-900 text-white text-[10px] font-bold px-2.5 py-1 rounded-full tracking-widest uppercase">Sold out</span>}
+            {!soldOut && sale && <span className="bg-red-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full tracking-widest uppercase">-{discount}%</span>}
             {!soldOut && !sale && isNewProduct(product) && (
-              <span className="bg-primary text-brand-navy text-[10px] font-bold px-2 py-1 rounded-sm tracking-widest uppercase">New</span>
+              <span className="bg-primary text-brand-navy text-[10px] font-bold px-2.5 py-1 rounded-full tracking-widest uppercase">New</span>
             )}
             {!soldOut && !product.isStatic && stock > 0 && stock <= 5 && (
-              <span className="bg-white/90 text-slate-800 text-[10px] font-bold px-2 py-1 rounded-sm tracking-wider uppercase">Only {stock} left</span>
+              <span className="bg-white/90 text-slate-800 text-[10px] font-bold px-2.5 py-1 rounded-full tracking-wider uppercase">Only {stock} left</span>
             )}
           </div>
           <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 hidden md:block">
-            <div className="bg-brand-navy/90 backdrop-blur text-white text-center text-xs font-bold tracking-[0.2em] uppercase py-3">
+            <div className="bg-ink/85 backdrop-blur text-white text-center text-xs font-bold tracking-[0.2em] uppercase py-3.5">
               {product.isStatic ? 'View details' : 'Choose size'}
             </div>
           </div>
@@ -82,7 +82,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
 
       <Link to={`/products/${product.slug}`} className="block mt-3">
         <p className="text-[11px] text-slate-400 uppercase tracking-widest mb-1">{product.category?.name ?? product.collection?.name ?? 'Ganik Leathers'}</p>
-        <h3 className="font-serif text-base text-slate-900 leading-snug mb-1 group-hover:text-primary-dark transition-colors">{product.name}</h3>
+        <h3 className="font-heading font-medium text-[15px] text-slate-900 leading-snug mb-1 group-hover:text-primary-dark transition-colors">{product.name}</h3>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="font-bold text-sm text-brand-navy">{formatNGN(product.price)}</span>

@@ -198,13 +198,13 @@ export default function Home() {
             <SectionHeading eyebrow="Shop by category" title="Find your pair" />
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
               {categories.map((c) => (
-                <Link key={c.slug} to={`/shop/${c.slug}`} className="group relative aspect-[3/4] overflow-hidden rounded-lg bg-stone-200 ring-1 ring-transparent hover:ring-primary shadow-sm hover:shadow-2xl transition-all duration-500">
+                <Link key={c.slug} to={`/shop/${c.slug}`} className="group relative aspect-[3/4] overflow-hidden rounded-3xl bg-stone-200 ring-1 ring-transparent hover:ring-primary shadow-sm hover:shadow-2xl transition-all duration-500">
                   {c.imageUrl && (
                     <img src={c.imageUrl} alt={c.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-brand-navy/10 to-transparent" />
                   <div className="absolute bottom-0 inset-x-0 p-5 md:p-6 text-white">
-                    <h3 className="font-serif text-xl md:text-2xl mb-1">{c.name}</h3>
+                    <h3 className="font-heading font-semibold text-xl md:text-2xl mb-1">{c.name}</h3>
                     <span className="inline-flex items-center gap-1 text-xs tracking-widest uppercase text-primary group-hover:gap-2 transition-all">
                       Shop now <span className="material-symbols-outlined text-sm">arrow_forward</span>
                     </span>
@@ -243,7 +243,7 @@ export default function Home() {
                 ))}
           </div>
           <div className="text-center mt-10">
-            <Link to="/shop" className="inline-flex items-center gap-2 border border-slate-900 text-slate-900 px-8 py-3 hover:bg-slate-900 hover:text-white transition-all font-medium tracking-wider text-sm uppercase">
+            <Link to="/shop" className="inline-flex items-center gap-2 border border-slate-900 text-slate-900 px-8 py-3.5 rounded-full hover:bg-slate-900 hover:text-white transition-all font-medium tracking-wider text-sm uppercase">
               View all products <span className="material-symbols-outlined text-sm">arrow_forward</span>
             </Link>
           </div>
@@ -323,11 +323,11 @@ export default function Home() {
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {collections.slice(0, 4).map((col) => (
-                <Link key={col.id} to={`/shop?collection=${col.slug}`} className="group relative aspect-[4/5] overflow-hidden rounded bg-stone-200">
+                <Link key={col.id} to={`/shop?collection=${col.slug}`} className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-stone-200 ring-1 ring-transparent hover:ring-primary transition-all duration-500">
                   {col.imageUrl && <img src={col.imageUrl} alt={col.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                   <div className="absolute bottom-0 inset-x-0 p-6">
-                    <h3 className="font-serif text-xl text-white mb-1">{col.name}</h3>
+                    <h3 className="font-heading font-semibold text-xl text-white mb-1">{col.name}</h3>
                     {col._count && <p className="text-white/70 text-sm">{col._count.products} styles</p>}
                   </div>
                 </Link>
@@ -364,7 +364,7 @@ export default function Home() {
               '/products/royal-crest-velvet-loafer-navy-1.jpg',
               '/products/leather-thong-sandal-chocolate-1.jpg',
             ].map((src, i) => (
-              <img key={src} src={src} alt="Ganik Leathers footwear" loading="lazy" className={`rounded object-cover w-full aspect-[3/4] ${i === 1 ? 'mt-10' : ''}`} />
+              <img key={src} src={src} alt="Ganik Leathers footwear" loading="lazy" className={`rounded-3xl object-cover w-full aspect-[3/4] ${i === 1 ? 'mt-10' : ''}`} />
             ))}
           </div>
         </div>
@@ -377,7 +377,7 @@ export default function Home() {
             <SectionHeading eyebrow="In detail" title="Details you can feel" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
               {gallery.map((img, i) => (
-                <Link key={img.id} to="/shop" className="relative group aspect-square overflow-hidden rounded bg-stone-100">
+                <Link key={img.id} to="/shop" className="relative group aspect-square overflow-hidden rounded-2xl bg-stone-100">
                   <img src={img.url} alt={img.altText ?? `Ganik detail ${i + 1}`} loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                   <span className="absolute inset-0 bg-brand-navy/0 group-hover:bg-brand-navy/40 transition-colors flex items-center justify-center">
                     <span className="material-symbols-outlined text-white opacity-0 group-hover:opacity-100 transition-opacity text-3xl">add</span>
@@ -390,11 +390,12 @@ export default function Home() {
       )}
 
       {/* Newsletter */}
-      <section className="py-20 px-6 bg-background-light">
-        <div className="max-w-2xl mx-auto text-center">
+      <section className="relative py-24 px-6 bg-gradient-to-br from-ink via-brand-navy to-ink text-white grain overflow-hidden">
+        <div className="hero-glow absolute left-1/2 -translate-x-1/2 -top-20 w-[520px] h-[520px] rounded-full bg-primary/20 blur-[120px]" />
+        <div className="relative max-w-2xl mx-auto text-center">
           <span className="material-symbols-outlined text-4xl text-primary mb-4">mail</span>
-          <h2 className="font-heading font-semibold tracking-tight text-3xl md:text-4xl text-slate-900 mb-4">Join the inner circle</h2>
-          <p className="text-slate-600 mb-8">New drops, restocks and private sales — straight to your inbox.</p>
+          <h2 className="font-heading font-semibold tracking-tight text-3xl md:text-5xl text-white mb-4">Join the inner circle</h2>
+          <p className="text-white/60 mb-8">New drops, restocks and private sales — straight to your inbox.</p>
           <NewsletterForm />
         </div>
       </section>

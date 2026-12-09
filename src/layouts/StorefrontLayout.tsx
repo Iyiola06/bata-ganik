@@ -186,7 +186,7 @@ function Shell() {
       <div className="fixed top-0 left-0 w-full z-50">
         <AnnouncementBar />
         <header className="h-20 px-3 sm:px-6">
-          <div className="max-w-[1280px] mx-auto px-5 lg:px-8 h-14 mt-3 rounded-full bg-ink/70 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.65)] flex items-center justify-between">
+          <div className="max-w-[1280px] mx-auto px-5 lg:px-8 h-14 mt-3 rounded-full bg-ink/90 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.65)] flex items-center justify-between">
             {/* Left nav */}
             <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
               <NavLink to="/" end className={activeLink}>Home</NavLink>
@@ -354,7 +354,7 @@ function Shell() {
                   <span className="text-lg font-serif font-medium text-slate-900">{formatNGN(subtotal)}</span>
                 </div>
                 <p className="text-xs text-slate-400 mb-5">Shipping & taxes calculated at checkout</p>
-                <Link to="/checkout" onClick={() => setIsCartOpen(false)} className="w-full btn-gold py-4 px-6 rounded-sm tracking-wide uppercase text-sm flex items-center justify-center gap-2">
+                <Link to="/checkout" onClick={() => setIsCartOpen(false)} className="w-full btn-gold py-4 px-6 rounded-full tracking-wide uppercase text-sm flex items-center justify-center gap-2">
                   Checkout <span>•</span> {formatNGN(subtotal)}
                 </Link>
                 <button onClick={() => setIsCartOpen(false)} className="w-full mt-3 text-sm text-slate-500 hover:text-slate-900 underline underline-offset-4">Continue shopping</button>
